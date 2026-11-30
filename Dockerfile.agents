@@ -44,13 +44,12 @@ RUN npm config set prefix "$HOME/.npm"
 RUN npm install -g @anthropic-ai/claude-code @opencode/cli @openai/codex
 RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 
-# text-to-cad's cad command. `cad doctor` registers the server and writes ~/.local/bin/cad; the
-# texttocad.dev install script's `cad setup` would also add plugins and skills to every agent app.
-# Automatic updates rerun that setup, so they are off. Snapshots render on an Xvfb the engine starts.
-ARG CAD_SERVER_VERSION=0.11.9
+# text-to-cad's cad command, installed as the uv tool cad expects to be. The texttocad.dev install
+# script would also add plugins and skills to every agent app. The pin and the disabled update check
+# keep cad from updating itself. Snapshots render on an Xvfb the engine starts.
+ARG CAD_VERSION=0.11.21
 ENV CAD_UPDATE_CHECK=0 \
     CAD_TELEMETRY=0
-RUN uvx --no-config --managed-python --python 3.13 --from "cad-server==$CAD_SERVER_VERSION" \
-    cad doctor --no-server
+RUN uv tool install --no-config --managed-python --python 3.13 "cad==$CAD_VERSION"
 ENV PATH="/home/work/.local/bin:/home/work/.npm/bin:$PATH"
 ENTRYPOINT ["bash"]
