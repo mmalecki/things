@@ -1,8 +1,10 @@
 # Headless environment for rendering the CadQuery and build123d designs.
 #
-#   docker build -t things .
-#   docker run --rm -v "$PWD:/things" -w /things/cadquery things cq python tape-holder.py
-#   docker run --rm -v "$PWD:/things" -w /things/build123d things b123d python picatinny-sling-point.py
+#   docker build -f Dockerfile.agents -t things .
+#   docker run --rm -v "$PWD:/things" -w /things/cadquery things -c "uv run python tape-holder.py"
+#   docker run --rm -v "$PWD:/things" -w /things/build123d things -c "uv run python picatinny_riser.py"
+#
+# The build123d designs fetch `bd-buildabolt` over SSH, so they need GitHub SSH access.
 FROM ghcr.io/mmalecki/dockersand/agents
 
 USER root
