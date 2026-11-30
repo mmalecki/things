@@ -1,6 +1,7 @@
 [project]
 name = "mmalecki-things-cadquery"
 version = "0.0.0"
+requires-python = ">=3.13"
 authors = [
     { name = "Maciej Małecki", email = "me@mmalecki.com" },
 ]

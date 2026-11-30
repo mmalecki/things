@@ -1,6 +1,7 @@
 [project]
 name = "mmalecki-things-build123d"
 version = "0.0.0"
+requires-python = ">=3.12"
 authors = [
     { name = "Maciej Małecki", email = "me@mmalecki.com" },
 ]
