@@ -3,7 +3,7 @@
 #   docker build -t things .
 #   docker run --rm -v "$PWD:/things" -w /things/cadquery things cq python tape-holder.py
 #   docker run --rm -v "$PWD:/things" -w /things/build123d things b123d python picatinny-sling-point.py
-FROM python:3.13-slim-bookworm
+FROM python:3.14-slim-bookworm
 
 RUN apt update -y && apt upgrade -y
 RUN apt install -y --no-install-recommends \
@@ -32,8 +32,8 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_PYTHON_DOWNLOADS=manual \
     UV_PYTHON_INSTALL_DIR=/opt/uv/python
 
-# text-to-cad's cad server runs on a uv-managed Python 3.13.
-RUN uv python install --no-bin 3.13
+# text-to-cad's cad server runs on a uv-managed Python 3.14.
+RUN uv python install --no-bin 3.14
 
 ARG WORK_UID=1000
 RUN groupadd work
@@ -50,6 +50,6 @@ RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 ARG CAD_VERSION=0.11.21
 ENV CAD_UPDATE_CHECK=0 \
     CAD_TELEMETRY=0
-RUN uv tool install --no-config --managed-python --python 3.13 "cad==$CAD_VERSION"
+RUN uv tool install --no-config --managed-python --python 3.14 "cad==$CAD_VERSION"
 ENV PATH="/home/work/.local/bin:/home/work/.npm/bin:$PATH"
 ENTRYPOINT ["bash"]
